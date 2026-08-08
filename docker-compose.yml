@@ -1,0 +1,154 @@
+x-ticketing-backend: &x-ticketing-backend
+  build:
+    context: ./TicketingMicroServicesFastAPI
+    dockerfile: Dockerfile
+
+services:
+  # ─── PostgreSQL ───────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ─── Users Microservice (port 8001 · UsersFA_DB) ─────────────
+  # Each service creates its own DB + runs migrations/seeds before uvicorn,
+  # so no separate one-shot init containers are needed.
+  users-microservice:
+    <<: *x-ticketing-backend
+    image: ticketingmicroservicesfastapiangular-users-microservice
+    working_dir: /app/UsersMicroService
+    command: ["sh", "-c", "python scripts/create_db.py && python scripts/seed_db.py && exec uvicorn src.main:app --host 0.0.0.0 --port 8001"]
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./TicketingMicroServicesFastAPI/UsersMicroService/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:root@postgres:5432/UsersFA_DB
+      USERS_SERVICE_URL: http://users-microservice:8001
+      TICKETS_SERVICE_URL: http://tickets-microservice:8002
+      NOTIFICATIONS_SERVICE_URL: http://notifications-microservice:8003
+      AUDIT_LOGS_SERVICE_URL: http://auditlogs-microservice:8004
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ─── Tickets Microservice (port 8002 · TicketsFA_DB) ─────────
+  tickets-microservice:
+    <<: *x-ticketing-backend
+    image: ticketingmicroservicesfastapiangular-tickets-microservice
+    working_dir: /app/TicketsMicroService
+    command: ["sh", "-c", "python scripts/create_db.py && python scripts/seed_db.py && exec uvicorn src.main:app --host 0.0.0.0 --port 8002"]
+    ports:
+      - "8002:8002"
+    env_file:
+      - ./TicketingMicroServicesFastAPI/TicketsMicroService/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:root@postgres:5432/TicketsFA_DB
+      USERS_SERVICE_URL: http://users-microservice:8001
+      TICKETS_SERVICE_URL: http://tickets-microservice:8002
+      NOTIFICATIONS_SERVICE_URL: http://notifications-microservice:8003
+      AUDIT_LOGS_SERVICE_URL: http://auditlogs-microservice:8004
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ─── Notifications Microservice (port 8003 · NotificationsFA_DB)
+  notifications-microservice:
+    <<: *x-ticketing-backend
+    image: ticketingmicroservicesfastapiangular-notifications-microservice
+    working_dir: /app/NotificationsMicroService
+    command: ["sh", "-c", "python scripts/create_db.py && python scripts/seed_db.py && exec uvicorn src.main:app --host 0.0.0.0 --port 8003"]
+    ports:
+      - "8003:8003"
+    env_file:
+      - ./TicketingMicroServicesFastAPI/NotificationsMicroService/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:root@postgres:5432/NotificationsFA_DB
+      USERS_SERVICE_URL: http://users-microservice:8001
+      TICKETS_SERVICE_URL: http://tickets-microservice:8002
+      NOTIFICATIONS_SERVICE_URL: http://notifications-microservice:8003
+      AUDIT_LOGS_SERVICE_URL: http://auditlogs-microservice:8004
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ─── AuditLogs Microservice (port 8004 · AuditlogsFA_DB) ─────
+  auditlogs-microservice:
+    <<: *x-ticketing-backend
+    image: ticketingmicroservicesfastapiangular-auditlogs-microservice
+    working_dir: /app/AuditLogsMicroService
+    command: ["sh", "-c", "python scripts/create_db.py && python scripts/seed_db.py && exec uvicorn src.main:app --host 0.0.0.0 --port 8004"]
+    ports:
+      - "8004:8004"
+    env_file:
+      - ./TicketingMicroServicesFastAPI/AuditLogsMicroService/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:root@postgres:5432/AuditlogsFA_DB
+      USERS_SERVICE_URL: http://users-microservice:8001
+      TICKETS_SERVICE_URL: http://tickets-microservice:8002
+      NOTIFICATIONS_SERVICE_URL: http://notifications-microservice:8003
+      AUDIT_LOGS_SERVICE_URL: http://auditlogs-microservice:8004
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ─── Angular Frontend (http://localhost:4200) ─────────────────
+  ticketingangular:
+    build:
+      context: ./TicketingMicroServicesAngular
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      users-microservice:
+        condition: service_healthy
+      tickets-microservice:
+        condition: service_healthy
+      notifications-microservice:
+        condition: service_healthy
+      auditlogs-microservice:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: ticketingmicroservicesnet

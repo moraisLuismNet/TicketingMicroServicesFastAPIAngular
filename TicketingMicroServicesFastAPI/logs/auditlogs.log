@@ -1,0 +1,86 @@
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [7648] using WatchFiles
+INFO:     Started server process [15060]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:20016 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61203 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61203 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [11444] using WatchFiles
+INFO:     Started server process [1392]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:13239 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50107 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50107 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [2764] using WatchFiles
+INFO:     Started server process [14416]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:41378 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25476 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25476 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12951 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:3126 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:15414 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:8295 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30042 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+WARNING:  WatchFiles detected changes in 'src\core\helpers\model_utils.py'. Reloading...
+ INFO:     127.0.0.1:53199 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:65111 - "GET /api/audit-logs?page=1&pageSize=5 HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:9491 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:19908 - "POST /api/internal/audit-logs HTTP/1.1" 500 Internal Server Error
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [11656] using WatchFiles
+INFO:     Started server process [9784]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:29382 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29777 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63799 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43313 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [2904] using WatchFiles
+INFO:     Started server process [12740]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49081 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50957 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50957 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29230 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52235 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24623 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59271 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61794 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57441 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34644 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19661 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [15796] using WatchFiles
+INFO:     Started server process [15456]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52149 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14875 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14875 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41869 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35360 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50394 - "POST /api/internal/audit-logs HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\AuditLogsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     Started reloader process [5636] using WatchFiles
+INFO:     Started server process [10456]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:29041 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23179 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65205 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Shutting down

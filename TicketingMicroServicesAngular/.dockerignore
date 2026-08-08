@@ -1,0 +1,29 @@
+# Git
+**/.git
+**/.gitignore
+
+# IDEs / system
+**/.vs
+**/.vscode
+**/.idea
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+**/*.user
+**/*.suo
+**/*.cache
+**/*.tmp
+**/*.swp
+**/*.swo
+
+# Node / Angular build
+**/node_modules
+**/.angular
+**/dist/*/node_modules
+
+# Logs
+**/*.log
+
+# Docker specifics
+.dockerignore
+docker-compose*

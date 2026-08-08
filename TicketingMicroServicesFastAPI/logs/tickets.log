@@ -1,0 +1,317 @@
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [15156] using WatchFiles
+INFO:     Started server process [10148]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:56493 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11863 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11863 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [2356] using WatchFiles
+INFO:     Started server process [8480]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57502 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2091 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2091 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [14188] using WatchFiles
+INFO:     Started server process [16896]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:13228 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7970 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7970 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31430 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31430 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26825 - "OPTIONS /api/tickets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26825 - "POST /api/tickets HTTP/1.1" 201 Created
+Failed to send ticket notifications
+Traceback (most recent call last):
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\services\ticket_service.py", line 341, in _send_ticket_notifications
+    ticket = await self.repository.get_by_id(ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\domain\repositories\ticket_repository.py", line 16, in get_by_id
+    result = await self.db.execute(
+             ^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 101, in _go
+    self._raise_for_prerequisite_state(fn.__name__, current_state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 994, in _raise_for_prerequisite_state
+    raise sa_exc.InvalidRequestError(
+    ...<2 lines>...
+    )
+sqlalchemy.exc.InvalidRequestError: This session is in 'prepared' state; no further SQL can be emitted within this transaction.
+INFO:     127.0.0.1:26825 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+Failed to write audit log for Ticket 1
+Traceback (most recent call last):
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\services\ticket_service.py", line 331, in _log_audit
+    await self.audit_logs_client.log(
+        user_id, action, entity, record_id, old_values, new_values
+    )
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\clients\audit_logs_client.py", line 19, in log
+    return await self.post(
+           ^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\clients\http_client.py", line 32, in post
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://localhost:8004/api/internal/audit-logs'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+INFO:     127.0.0.1:26825 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32680 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32680 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32680 - "OPTIONS /api/tickets/1/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12948 - "POST /api/tickets/1/assign HTTP/1.1" 200 OK
+Failed to send ticket assignment notification
+Traceback (most recent call last):
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\services\ticket_service.py", line 419, in _send_ticket_assigned_notification
+    ticket = await self.repository.get_by_id(ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\domain\repositories\ticket_repository.py", line 16, in get_by_id
+    result = await self.db.execute(
+             ^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 101, in _go
+    self._raise_for_prerequisite_state(fn.__name__, current_state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 994, in _raise_for_prerequisite_state
+    raise sa_exc.InvalidRequestError(
+    ...<2 lines>...
+    )
+sqlalchemy.exc.InvalidRequestError: This session is in 'prepared' state; no further SQL can be emitted within this transaction.
+INFO:     127.0.0.1:12948 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+Failed to write audit log for Ticket 1
+Traceback (most recent call last):
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\services\ticket_service.py", line 331, in _log_audit
+    await self.audit_logs_client.log(
+        user_id, action, entity, record_id, old_values, new_values
+    )
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\clients\audit_logs_client.py", line 19, in log
+    return await self.post(
+           ^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\clients\http_client.py", line 32, in post
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://localhost:8004/api/internal/audit-logs'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+INFO:     127.0.0.1:12948 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12948 - "OPTIONS /api/tickets/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12948 - "GET /api/tickets/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36054 - "OPTIONS /api/tickets/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36054 - "PUT /api/tickets/1 HTTP/1.1" 200 OK
+Failed to send ticket closure notification
+Traceback (most recent call last):
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\services\ticket_service.py", line 389, in _notify_ticket_closed
+    ticket = await self.repository.get_by_id(ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\domain\repositories\ticket_repository.py", line 16, in get_by_id
+    result = await self.db.execute(
+             ^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 101, in _go
+    self._raise_for_prerequisite_state(fn.__name__, current_state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\session.py", line 994, in _raise_for_prerequisite_state
+    raise sa_exc.InvalidRequestError(
+    ...<2 lines>...
+    )
+sqlalchemy.exc.InvalidRequestError: This session is in 'prepared' state; no further SQL can be emitted within this transaction.
+INFO:     127.0.0.1:36054 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+Failed to write audit log for Ticket 1
+Traceback (most recent call last):
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\services\ticket_service.py", line 331, in _log_audit
+    await self.audit_logs_client.log(
+        user_id, action, entity, record_id, old_values, new_values
+    )
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\clients\audit_logs_client.py", line 19, in log
+    return await self.post(
+           ^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "E:\CODE\TicketingMicroServicesFastAPI\TicketsMicroService\src\clients\http_client.py", line 32, in post
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\luism\AppData\Local\Programs\Python\Python314\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://localhost:8004/api/internal/audit-logs'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+INFO:     127.0.0.1:36054 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18316 - "GET /health HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'src\services\ticket_service.py'. Reloading...
+ INFO:     127.0.0.1:9493 - "GET /health HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [14180] using WatchFiles
+INFO:     Started server process [5636]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:19550 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51994 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43373 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [15412] using WatchFiles
+INFO:     Started server process [1220]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49077 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10039 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10039 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26410 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26410 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25005 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31387 - "OPTIONS /api/tickets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31387 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:31387 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29229 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29229 - "OPTIONS /api/tickets/3/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52218 - "POST /api/tickets/3/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52218 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43640 - "OPTIONS /api/tickets/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43640 - "GET /api/tickets/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24618 - "OPTIONS /api/tickets/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24618 - "PUT /api/tickets/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24618 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39525 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64990 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37121 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37121 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32352 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29949 - "OPTIONS /api/tickets/4/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29949 - "POST /api/tickets/4/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29949 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29949 - "OPTIONS /api/tickets/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29949 - "GET /api/tickets/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "OPTIONS /api/tickets/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "PUT /api/tickets/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34641 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:28144 - "DELETE /api/tickets/5 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:19659 - "DELETE /api/tickets/5 HTTP/1.1" 204 No Content
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [15680] using WatchFiles
+INFO:     Started server process [17120]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:29295 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5989 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5989 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1655 - "OPTIONS /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1655 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:15766 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51063 - "OPTIONS /api/tickets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51063 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51063 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "OPTIONS /api/tickets/6/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "POST /api/tickets/6/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "OPTIONS /api/tickets/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "GET /api/tickets/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "OPTIONS /api/tickets/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "PUT /api/tickets/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "GET /api/tickets?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\TicketsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [3428] using WatchFiles
+INFO:     Started server process [1612]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:29037 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     Shutting down

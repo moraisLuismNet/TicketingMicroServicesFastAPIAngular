@@ -1,0 +1,56 @@
+<div class="notifications-container">
+  <div class="header-section">
+    <h1>Notifications</h1>
+    <p>Your activity updates</p>
+  </div>
+
+  <div class="card">
+    @if (isLoading) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading notifications...</p>
+      </div>
+    } @else if (notifications.length === 0) {
+      <div class="empty-state">
+        <p>No notifications found.</p>
+      </div>
+    } @else {
+      <ul class="notification-list">
+        @for (notification of paginatedNotifications; track notification.id) {
+          <li class="notification-item" [ngClass]="{ unread: !notification.isRead }">
+            <div class="notification-content">
+              <div class="notification-title-row">
+                <span class="notification-title">{{ notification.title }}</span>
+                @if (!notification.isRead) {
+                  <span class="badge unread-badge">New</span>
+                }
+              </div>
+              <p class="notification-message">{{ notification.message }}</p>
+              <div class="notification-meta">
+                @if (isAdmin) {
+                  <span class="user-badge">{{ notification.userName || ('User #' + notification.userId) }}</span>
+                }
+                <span>{{ formatDate(notification.createdAt) }}</span>
+                <span class="status-badge" [ngClass]="notification.status.toLowerCase()">
+                  {{ notification.status }}
+                </span>
+              </div>
+            </div>
+            @if (!notification.isRead) {
+              <button class="mark-read-btn" (click)="markAsRead(notification)">
+                Mark as read
+              </button>
+            }
+          </li>
+        }
+      </ul>
+
+      <app-pagination
+        [totalItems]="notifications.length"
+        [pageSize]="pageSize"
+        [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+    }
+  </div>
+</div>

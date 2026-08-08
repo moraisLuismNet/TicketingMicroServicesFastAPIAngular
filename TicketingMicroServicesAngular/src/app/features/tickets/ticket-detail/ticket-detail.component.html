@@ -1,0 +1,165 @@
+<div class="ticket-detail-panel">
+  <div class="panel-overlay" (click)="onClose()"></div>
+  
+  <div class="panel-content">
+    <div class="panel-header">
+      <button class="btn-back" (click)="onClose()">
+        ← Go back
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="ticket-header">
+        <h2>{{ ticket.creatorName || 'Unknown' }} #{{ ticket.id }}</h2>
+        <div class="ticket-meta">
+          @if (ticket.creatorEmail) {
+            <span class="meta-item" title="Customer Email">
+              📧 {{ ticket.creatorEmail }}
+            </span>
+          }
+          <span class="meta-item" title="Assigned Agent">
+            👤 {{ ticket.assignedAgentName || 'Unassigned' }}
+            @if (ticket.assignedAgentEmail) {
+              <span class="agent-email">({{ ticket.assignedAgentEmail }})</span>
+            }
+          </span>
+          <span class="meta-item">
+            📅 {{ formatDate(ticket.createdAt) }}
+          </span>
+        </div>
+      </div>
+
+      <form [formGroup]="ticketForm" class="ticket-form">
+        <div class="form-section">
+          <label class="form-label">Current Status:</label>
+          <select
+            formControlName="status"
+            class="form-select"
+          >
+            @for (status of ticketStatuses; track status.value) {
+              <option [ngValue]="status.value">
+                {{ status.label }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Title:</label>
+          <input
+            type="text"
+            formControlName="title"
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Description:</label>
+          <textarea
+            formControlName="description"
+            class="form-textarea"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Priority:</label>
+          <select
+            formControlName="priority"
+            class="form-select"
+          >
+
+
+
+            @for (priority of ticketPriorities; track priority.value) {
+              <option [ngValue]="priority.value">
+                {{ priority.label }}
+              </option>
+            }
+          </select>
+        </div>
+
+
+
+      </form>
+
+      <div class="attachments-section">
+        <h3>Attachments</h3>
+        <div class="attachments-list">
+          @for (attachment of ticket.attachments; track attachment.id) {
+            <div class="attachment-item" [class.preview-mode]="isImage(attachment) || isVideo(attachment)">
+              @if (isImage(attachment)) {
+                <div class="image-preview" (click)="downloadAttachment(attachment)">
+                  <img [src]="attachment.filePath" [alt]="attachment.fileName" title="Click to view full size">
+                </div>
+                <div class="attachment-meta">
+                  <span class="attachment-name">{{ attachment.fileName }}</span>
+                  <span class="attachment-size">({{ (attachment.size / 1024).toFixed(1) }} KB)</span>
+                </div>
+              } @else if (isVideo(attachment)) {
+                 <div class="video-preview">
+                    <video [src]="attachment.filePath" controls preload="metadata" title="{{ attachment.fileName }}"></video>
+                 </div>
+                 <div class="attachment-meta">
+                  <span class="attachment-name">{{ attachment.fileName }} (Video)</span>
+                  <span class="attachment-size">({{ (attachment.size / 1024).toFixed(1) }} KB)</span>
+                </div>
+              } @else {
+                <span class="attachment-icon">{{ getFileIcon(attachment.fileName) }}</span>
+                <a href="javascript:void(0)" class="attachment-name" (click)="downloadAttachment(attachment)">
+                  {{ attachment.fileName }}
+                </a>
+                <span class="attachment-size">({{ (attachment.size / 1024).toFixed(1) }} KB)</span>
+              }
+            </div>
+          } @empty {
+            <p class="no-attachments">No attachments yet.</p>
+          }
+        </div>
+
+        @if (canAddAttachment) {
+        <div class="upload-section">
+          <input
+            type="file"
+            #fileInput
+            (change)="onFileSelected($event)"
+            style="display: none"
+          />
+          <button
+            type="button"
+            class="btn-upload"
+            (click)="fileInput.click()"
+            [disabled]="isUploading"
+          >
+            {{ isUploading ? 'Uploading...' : '+ Add Attachment' }}
+          </button>
+        </div>
+        }
+      </div>
+
+      <!-- Footer Actions: Show only if ticket is modified -->
+
+      @if (ticketForm.dirty) {
+        <div class="footer-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="onCancel()"
+            [disabled]="isSaving"
+          >
+            Cancel Changes
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="saveTicket()"
+            [disabled]="ticketForm.invalid || isSaving"
+          >
+            {{ isSaving ? 'Saving...' : 'Save Changes' }}
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>

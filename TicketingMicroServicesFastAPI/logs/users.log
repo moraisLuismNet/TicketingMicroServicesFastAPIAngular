@@ -1,0 +1,143 @@
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [7656] using WatchFiles
+INFO:     Started server process [8512]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:56490 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64797 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64797 - "GET /openapi.json HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'src\api\routes\internal_routes.py'. Reloading...
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [1696] using WatchFiles
+INFO:     Started server process [5864]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57499 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41140 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41140 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57381 - "GET /api/users/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:3116 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27608 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35723 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [14128] using WatchFiles
+INFO:     Started server process [9504]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:13225 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30436 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30436 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14703 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14703 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12952 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34505 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50204 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16366 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3127 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23039 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:15415 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18314 - "GET /health HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [16352] using WatchFiles
+INFO:     Started server process [16620]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:18059 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51991 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43371 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43315 - "GET /api/internal/users/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55642 - "GET /api/internal/users?role=1&is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46343 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58868 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23651 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23655 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23657 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [9820] using WatchFiles
+INFO:     127.0.0.1:24796 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     Started server process [2320]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:43386 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43386 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25006 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31780 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48317 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48317 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27277 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52223 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "GET /api/internal/users?role=1&is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52231 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52236 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52237 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52240 - "GET /api/internal/users/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24619 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24624 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24625 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39430 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10120 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49328 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37122 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59272 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59273 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12325 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12327 - "GET /api/internal/users?role=1&is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31678 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29950 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61795 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57427 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57429 - "GET /api/internal/users/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57437 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57442 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57443 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52072 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54515 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54519 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34639 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34645 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34650 - "GET /api/internal/users?role=1&is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28511 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28142 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19657 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [14784] using WatchFiles
+INFO:     127.0.0.1:29292 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     Started server process [8832]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:62011 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62011 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60932 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41571 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41571 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51064 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51298 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51299 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64641 - "GET /api/internal/users?role=1&is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3234 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32165 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3239 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2618 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2619 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2621 - "GET /api/internal/users/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2627 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50396 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50395 - "GET /api/internal/users/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50403 - "POST /api/internal/users/batch HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\UsersMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [3564] using WatchFiles
+INFO:     Started server process [1768]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:29035 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     Shutting down

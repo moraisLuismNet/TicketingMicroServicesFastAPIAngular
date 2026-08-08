@@ -1,0 +1,77 @@
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [5520] using WatchFiles
+INFO:     Started server process [12008]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:56495 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64636 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64636 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [12000] using WatchFiles
+INFO:     Started server process [13368]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57504 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59252 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59252 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [2184] using WatchFiles
+INFO:     Started server process [14528]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:41376 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16564 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16564 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7755 - "OPTIONS /api/notifications/my?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7755 - "GET /api/notifications/my?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10163 - "OPTIONS /api/notifications/my?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10163 - "GET /api/notifications/my?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65420 - "OPTIONS /api/notifications/my?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65420 - "GET /api/notifications/my?page=1&pageSize=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18318 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30044 - "POST /api/internal/notifications HTTP/1.1" 200 OK
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [3260] using WatchFiles
+INFO:     Started server process [14204]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49123 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29774 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43312 - "GET /api/notifications/my?page=1&pageSize=10 HTTP/1.1" 200 OK
+Brevo API error: {"message":"We have detected you are using an unrecognised IP address 90.167.185.180. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips","code":"unauthorized"}
+
+INFO:     127.0.0.1:43317 - "POST /api/internal/notifications HTTP/1.1" 200 OK
+Brevo API error: {"message":"We have detected you are using an unrecognised IP address 90.167.185.180. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips","code":"unauthorized"}
+
+INFO:     127.0.0.1:55644 - "POST /api/internal/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46345 - "GET /api/notifications/my?page=1&pageSize=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50456 - "GET /api/notifications/my?page=1&pageSize=10 HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'src\domain\repositories\notification_repository.py'. Reloading...
+ INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [15756] using WatchFiles
+INFO:     Started server process [10268]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'src\core\config\settings.py'. Reloading...
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [4284] using WatchFiles
+INFO:     Started server process [3760]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Will watch for changes in these directories: ['E:\\CODE\\TicketingMicroServicesFastAPI\\NotificationsMicroService']
+INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [3928] using WatchFiles
+INFO:     Started server process [6480]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:29039 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5811 - "GET /api-docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10641 - "GET /openapi.json HTTP/1.1" 200 OK

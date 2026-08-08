@@ -1,0 +1,118 @@
+<div class="ticket-create-panel">
+  <div class="panel-overlay" (click)="onClose()"></div>
+  
+  <div class="panel-content">
+    <div class="panel-header">
+      <h2>Create New Ticket</h2>
+      <button class="btn-close-modal" (click)="onClose()" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()" class="ticket-form">
+        @if (errorMessage) {
+          <div class="error-message">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <div class="form-section">
+          <label class="form-label">Title</label>
+          <input
+            type="text"
+            formControlName="title"
+            class="form-input"
+            placeholder="What is the issue?"
+          />
+          @if (ticketForm.get('title')?.touched) {
+            @if (ticketForm.get('title')?.errors?.['required']) {
+              <span class="error-text">Title is required</span>
+            }
+            @if (ticketForm.get('title')?.errors?.['minlength']) {
+              <span class="error-text">Title must be at least 5 characters</span>
+            }
+          }
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Description</label>
+          <textarea
+            formControlName="description"
+            class="form-textarea"
+            rows="5"
+            placeholder="Provide more details about your request..."
+          ></textarea>
+          @if (ticketForm.get('description')?.touched) {
+            @if (ticketForm.get('description')?.errors?.['required']) {
+              <span class="error-text">Description is required</span>
+            }
+            @if (ticketForm.get('description')?.errors?.['minlength']) {
+              <span class="error-text">Description must be at least 10 characters</span>
+            }
+          }
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Priority</label>
+          <select
+            formControlName="priority"
+            class="form-select"
+          >
+            @for (priority of ticketPriorities; track priority.value) {
+              <option [ngValue]="priority.value">{{ priority.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Attachments</label>
+          <div class="file-upload-container">
+            <input
+              type="file"
+              multiple
+              (change)="onFileSelected($event)"
+              class="file-input"
+              id="fileInput"
+            />
+            <label for="fileInput" class="file-upload-label">
+              <span class="upload-icon">📎</span>
+              <span>Choose files...</span>
+            </label>
+          </div>
+
+          @if (selectedFiles.length > 0) {
+            <div class="selected-files-list">
+              @for (file of selectedFiles; track $index; let i = $index) {
+                <div class="file-item">
+                  <span class="file-name">{{ file.name }}</span>
+                  <button type="button" class="btn-remove-file" (click)="removeFile(i)" title="Remove file">
+                    ✕
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="onClose()"
+            [disabled]="isSaving"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="ticketForm.invalid || isSaving"
+          >
+            {{ isSaving ? 'Creating...' : 'Create Ticket' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
